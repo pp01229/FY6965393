@@ -10,7 +10,6 @@
   <h2>Student URN:6965393</h2>
   <hr>
   <h2 style="font-familt:calibri;"><b>Conference paper: Can Spent Batteries Become Bricks? What are the Safety Limits of Locking Heavy Metals into Construction Materials</b></h2>
-  <p id="totalWordCount" role="status" aria-live="polite" style="font-weight: bold; font-size: 1.1em;">Paper word count (Abstract to before References): calculating...</p>
   <hr>
   <style>
     body {
@@ -75,7 +74,6 @@
   </table>
   <hr>
 
-  <div id="article-content">
   <h3 id="abstract">Abstract</h3>
   <p>Spent batteries are batteries that have reached the end of their lifespan and can no longer deliver enough power as before. Spent batteries include manganese,zinc and cobalt mostly. In theory these could be immobilised in bricks and cement based materials diverting them away from the landfill. This article studies the fact whether it is safe to do so and evidence shows that firing clay bricks substantially reduces metals leaching. Also, evidence shows that battery derived materials can be incorporated into non structural products. However, leaching data is scarce and regulatory tests can be misled as it depends on acidity, test design and limit chosen. Using an analogous brick study the article shows that barium can exceed drinking water limits under acidic conditions while remaining under waste clarification limits. It concludes that battery waste can become non structural building products with low incorporation rates, firing and pH leaching testing.</p>
   <hr>
@@ -134,7 +132,7 @@ Every metal sits far below the hazardous waste limits so the bricks are classed 
   <hr>
 
   <h3 id="limits-to-testing">Limits to the testing</h3>
-  <p>Safety claims are only good as the tests behind them. Poon and Lio showed the US toxicity characteristic leaching procedure can be misleading for cement based materials. This is when the waste form can neutralise the acidic leachant, the metal release appears small and different waste forms cannot be distinguished, limiting the tests usefulness for comparing performance. Kurmus and Mohajerani add that more than 50 leaching tests exist each reflecting different pH values and liquid to solid ratios. </p>
+  <p>Safety claims are only good as the tests behind them. Poon and Lio showed the US toxicity characteristic leaching procedure can be misleading for cement based materials. This is when the waste form can neutralise the acidic leachant, the metal release appears small and different waste forms cannot be distinguished, limiting the tests usefulness for comparing performance. Kurmus and Mohajerani add that more than 50 leaching tests exist each reflecting different pH values and liquid to solid ratios. Also the acceptable limits for construction products made from waste are yet to be developed. Long term weathering abrasion and eventual demolition when crushed materials expose fresh surfaces are also rarely modelled. </p>
   <hr>
 
   <h3 id="safeguards">Practical safeguards</h3>
@@ -147,7 +145,6 @@ Recycling through construction is also not a free alternative to metal recovery.
    <h3 id="safeguards">Conclusion</h3>
   <p>Spent batteries can become bricks however with conditions such as low incorporation rates, firing or cement encapsulation, non structural application and leaching tests across a range of pH values. Until the long term leaching data is released claims of the safety are provisional. Future work should therefore measure leaching from battery containing bricks and mortars across a range of pH values and longer exposure times as said by the Purdue team. Only regulators can set acceptable limits for construction products made from waste.</p>
   <hr>
-   </div>
 
   <h3 id="references">References</h3>
 
@@ -220,21 +217,33 @@ Recycling through construction is also not a free alternative to metal recovery.
  <!-- //////////////////////////////////////////////////////////////////////////////// -->
   <!-- ////////////////////////////// Word count function ////////////////////////////// -->
   <!-- //////////////////////////////////////////////////////////////////////////////// -->
+<!-- Placeholder for total word count -->
+<p id="totalWordCount"></p>
+<hr>
 <script>
-  // Calculate and display the word count for the conference paper.
-  function displayTotalWordCount() {
-    const abstract = document.getElementById("abstract");
-    const references = document.getElementById("references");
-    if (!abstract || !references) return;
-
-    const articleRange = document.createRange();
-    articleRange.setStartBefore(abstract);
-    articleRange.setEndBefore(references);
-    const words = articleRange.toString().trim().match(/\S+/g);
-    document.getElementById("totalWordCount").innerText =
-      `Paper word count (Abstract to before References): ${words ? words.length : 0}`;
+  // Function to calculate and display word count for a specified section
+  function displayWordCount(sectionId, outputId) {
+    // Get the text content from the specified section
+    const text = document.getElementById(sectionId).textContent;
+    // Split text into words based on spaces and filter out any empty strings
+    const wordArray = text.trim().split(/\s+/);
+    // Count the words
+    const wordCount = wordArray.length;
+    // Return the word count for summing purposes
+    return wordCount;
   }
-  displayTotalWordCount();
+  // Function to calculate and display total word count from selected sections
+  function displayTotalWordCount() {
+    // Calculate word count for each section and accumulate the total
+    const IntroductionCount = displayWordCount("Introduction_InText");
+    const AnalysisCount = displayWordCount("Analysis_InText");
+    // Calculate the sum of all selected sections
+    const totalWordCount = IntroductionCount + AnalysisCount;
+    // Display the total word count
+    document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+  }
+  // Run the function for specific sections and display total count when the page loads
+  window.onload = displayTotalWordCount;
 </script>
 </body>
 
