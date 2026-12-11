@@ -10,7 +10,7 @@
   <h2>Student URN:6965393</h2>
   <hr>
   <h2 style="font-familt:calibri;"><b>Conference paper: Can Spent Batteries Become Bricks? What are the Safety Limits of Locking Heavy Metals into Construction Materials</b></h2>
-  <p id="totalWordCount" role="status" aria-live="polite" style="font-weight: bold; font-size: 1.1em;">Word count: calculating...</p>
+  <p id="totalWordCount" role="status" aria-live="polite" style="font-weight: bold; font-size: 1.1em;">Paper word count (Abstract to before References): calculating...</p>
   <hr>
   <style>
     body {
@@ -223,12 +223,16 @@ Recycling through construction is also not a free alternative to metal recovery.
 <script>
   // Calculate and display the word count for the conference paper.
   function displayTotalWordCount() {
-    const article = document.getElementById("article-content");
-    if (!article) return;
+    const abstract = document.getElementById("abstract");
+    const references = document.getElementById("references");
+    if (!abstract || !references) return;
 
-    const words = article.textContent.trim().match(/\S+/g);
+    const articleRange = document.createRange();
+    articleRange.setStartBefore(abstract);
+    articleRange.setEndBefore(references);
+    const words = articleRange.toString().trim().match(/\S+/g);
     document.getElementById("totalWordCount").innerText =
-      `Word count: ${words ? words.length : 0}`;
+      `Paper word count (Abstract to before References): ${words ? words.length : 0}`;
   }
   displayTotalWordCount();
 </script>
