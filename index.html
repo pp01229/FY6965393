@@ -10,6 +10,7 @@
   <h2>Student URN:6965393</h2>
   <hr>
   <h2 style="font-familt:calibri;"><b>Conference paper: Can Spent Batteries Become Bricks? What are the Safety Limits of Locking Heavy Metals into Construction Materials</b></h2>
+  <p id="totalWordCount" role="status" aria-live="polite" style="font-weight: bold; font-size: 1.1em;">Word count: calculating...</p>
   <hr>
   <style>
     body {
@@ -219,8 +220,6 @@ Recycling through construction is also not a free alternative to metal recovery.
  <!-- //////////////////////////////////////////////////////////////////////////////// -->
   <!-- ////////////////////////////// Word count function ////////////////////////////// -->
   <!-- //////////////////////////////////////////////////////////////////////////////// -->
-<p id="totalWordCount">Word count: 0</p>
-<hr>
 <script>
   // Calculate and display the word count for the conference paper.
   function displayTotalWordCount() {
@@ -231,7 +230,7 @@ Recycling through construction is also not a free alternative to metal recovery.
     document.getElementById("totalWordCount").innerText =
       `Word count: ${words ? words.length : 0}`;
   }
-  window.addEventListener("DOMContentLoaded", displayTotalWordCount);
+  displayTotalWordCount();
 </script>
 </body>
 
